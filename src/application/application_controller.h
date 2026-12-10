@@ -9,6 +9,7 @@
 #include "core/domain/validation/pair_validation_result.h"
 #include "core/visualization/preview_selection.h"
 #include "core/enhancement/n5_thermal_enhancer.h"
+#include "core/enhancement/n5_experimental_enhancer.h"
 #include "core/enhancement/msgf_thermal_enhancer.h"
 
 #include <memory>
@@ -26,6 +27,8 @@ enum class ThermalProcessingMode
 {
     Bypass,
     N5PostHalf,
+    N5Stage1Experimental,
+    N5DenoiseExperimental,
     MsgfExperimental
 };
 
@@ -212,6 +215,8 @@ private:
     ) const;
 
     std::unique_ptr<core::enhancement::N5ThermalEnhancer> n5Enhancer_;
+    std::unique_ptr<core::enhancement::N5ExperimentalEnhancer> n5Stage1Enhancer_;
+    std::unique_ptr<core::enhancement::N5ExperimentalEnhancer> n5DenoiseEnhancer_;
     std::unique_ptr<core::enhancement::MsgfThermalEnhancer> msgfEnhancer_;
 };
 

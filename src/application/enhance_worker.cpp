@@ -114,6 +114,10 @@ void populateThermalMetricsAndDiff(
 {
     if (mode == qart::application::ThermalProcessingMode::N5PostHalf) {
         target.appliedParamsSummary = QString("GF Base 7×7 | CLAHE(2.0, 8×8) | Post-Half 3×3 (×0.5)");
+    } else if (mode == qart::application::ThermalProcessingMode::N5Stage1Experimental) {
+        target.appliedParamsSummary = QString("Stage 1 (U): GF Base 7×7 | CLAHE(2.0, 8×8) | Bỏ Post-Half");
+    } else if (mode == qart::application::ThermalProcessingMode::N5DenoiseExperimental) {
+        target.appliedParamsSummary = QString("Nhánh B: Stage 1 (U) -> GuidedDenoise(r=2, eps=1e-3)");
     } else if (mode == qart::application::ThermalProcessingMode::MsgfExperimental) {
         target.appliedParamsSummary = QString("MSGF r={3,8,16,32} | CLAHE(2.0, 8×8) | g={0.18,0.12,0.06,0.03}");
     } else {

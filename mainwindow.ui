@@ -817,7 +817,27 @@
                    <item>
                     <widget class="QRadioButton" name="radModeN5">
                      <property name="text">
-                      <string>N5 Post-Half (Tăng cường)</string>
+                      <string>N5 Post-Half (Baseline)</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QRadioButton" name="radModeN5Stage1">
+                     <property name="toolTip">
+                      <string>Thử nghiệm N5 Stage 1 (U): GF Base 7×7 + CLAHE(2.0, 8×8) + cộng chi tiết R1, bỏ Post-Half 3×3.</string>
+                     </property>
+                     <property name="text">
+                      <string>N5 Stage 1 (U — Bỏ Post-Half)</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QRadioButton" name="radModeN5Denoise">
+                     <property name="toolTip">
+                      <string>Thử nghiệm Nhánh B: Stage 1 (U) -> Guided Filter khử nhiễu (r=2, eps=1e-3), song song với Post-Half.</string>
+                     </property>
+                     <property name="text">
+                      <string>N5 Nhánh B (U → Guided Denoise)</string>
                      </property>
                     </widget>
                    </item>

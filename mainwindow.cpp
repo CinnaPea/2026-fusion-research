@@ -144,6 +144,20 @@ MainWindow::MainWindow(QWidget *parent)
             setN5UiState(N5UiState::NotRun);
         }
     });
+    if (ui->radModeN5Stage1) {
+        connect(ui->radModeN5Stage1, &QRadioButton::toggled, this, [this](bool checked) {
+            if (checked && !isBatchEnhancing_ && n5State_ == N5UiState::NotRun) {
+                setN5UiState(N5UiState::NotRun);
+            }
+        });
+    }
+    if (ui->radModeN5Denoise) {
+        connect(ui->radModeN5Denoise, &QRadioButton::toggled, this, [this](bool checked) {
+            if (checked && !isBatchEnhancing_ && n5State_ == N5UiState::NotRun) {
+                setN5UiState(N5UiState::NotRun);
+            }
+        });
+    }
     if (ui->radModeMsgf) {
         connect(ui->radModeMsgf, &QRadioButton::toggled, this, [this](bool checked) {
             if (checked && !isBatchEnhancing_ && n5State_ == N5UiState::NotRun) {
@@ -605,6 +619,12 @@ void MainWindow::applyThemeAwareStyles()
     const QString activeCtrlStyle = QString("color: %1;").arg(activeTextColor);
     ui->lblN5ModeLabel->setStyleSheet(activeCtrlStyle);
     ui->radModeN5->setStyleSheet(activeCtrlStyle);
+    if (ui->radModeN5Stage1) {
+        ui->radModeN5Stage1->setStyleSheet(activeCtrlStyle);
+    }
+    if (ui->radModeN5Denoise) {
+        ui->radModeN5Denoise->setStyleSheet(activeCtrlStyle);
+    }
     if (ui->radModeMsgf) {
         ui->radModeMsgf->setStyleSheet(activeCtrlStyle);
     }
@@ -3293,6 +3313,12 @@ qart::application::ThermalProcessingMode MainWindow::selectedThermalProcessingMo
     if (ui && ui->radModeBypass && ui->radModeBypass->isChecked()) {
         return qart::application::ThermalProcessingMode::Bypass;
     }
+    if (ui && ui->radModeN5Stage1 && ui->radModeN5Stage1->isChecked()) {
+        return qart::application::ThermalProcessingMode::N5Stage1Experimental;
+    }
+    if (ui && ui->radModeN5Denoise && ui->radModeN5Denoise->isChecked()) {
+        return qart::application::ThermalProcessingMode::N5DenoiseExperimental;
+    }
     if (ui && ui->radModeMsgf && ui->radModeMsgf->isChecked()) {
         return qart::application::ThermalProcessingMode::MsgfExperimental;
     }
@@ -3307,6 +3333,10 @@ QString MainWindow::thermalModeDisplayName(qart::application::ThermalProcessingM
         return QStringLiteral("BYPASS");
     case qart::application::ThermalProcessingMode::N5PostHalf:
         return QStringLiteral("N5");
+    case qart::application::ThermalProcessingMode::N5Stage1Experimental:
+        return QStringLiteral("N5-Stage1");
+    case qart::application::ThermalProcessingMode::N5DenoiseExperimental:
+        return QStringLiteral("N5-Denoise");
     case qart::application::ThermalProcessingMode::MsgfExperimental:
         return QStringLiteral("MSGF");
     }
@@ -3318,6 +3348,12 @@ QString MainWindow::thermalModeVersion(const QString &methodStr)
 {
     if (methodStr == QLatin1String("BYPASS")) {
         return QStringLiteral("BYPASS-v1.0");
+    }
+    if (methodStr == QLatin1String("N5-Stage1")) {
+        return QStringLiteral("N5Stage1Only-exp-v1.0");
+    }
+    if (methodStr == QLatin1String("N5-Denoise")) {
+        return QStringLiteral("N5GuidedDenoise-exp-v1.0");
     }
     if (methodStr == QLatin1String("MSGF")) {
         return QStringLiteral("MSGF-exp-v1.0");

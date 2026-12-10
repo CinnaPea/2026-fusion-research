@@ -166,6 +166,31 @@ int main()
                 "MSGF result aliases source storage"
             );
 
+            // Explicit experimental N5 Stage 1 (U) and Denoise Branch B modes.
+            const auto stage1Result = controller.processThermal(
+                source,
+                ThermalProcessingMode::N5Stage1Experimental
+            );
+            require(
+                stage1Result.appliedMode
+                    == ThermalProcessingMode::N5Stage1Experimental
+                    && stage1Result.outputImage.type() == CV_8UC1
+                    && stage1Result.outputImage.size() == prepared.size(),
+                "Explicit N5Stage1Experimental mode failed"
+            );
+
+            const auto denoiseResult = controller.processThermal(
+                source,
+                ThermalProcessingMode::N5DenoiseExperimental
+            );
+            require(
+                denoiseResult.appliedMode
+                    == ThermalProcessingMode::N5DenoiseExperimental
+                    && denoiseResult.outputImage.type() == CV_8UC1
+                    && denoiseResult.outputImage.size() == prepared.size(),
+                "Explicit N5DenoiseExperimental mode failed"
+            );
+
             // A previous N5 call must not change the default.
             const auto laterDefault =
                 controller.processThermal(source);

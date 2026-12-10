@@ -73,6 +73,8 @@ ThermalProcessingResult ApplicationController::processThermal(
     if (
         mode != ThermalProcessingMode::Bypass
         && mode != ThermalProcessingMode::N5PostHalf
+        && mode != ThermalProcessingMode::N5Stage1Experimental
+        && mode != ThermalProcessingMode::N5DenoiseExperimental
         && mode != ThermalProcessingMode::MsgfExperimental
     ) {
         throw std::invalid_argument(
@@ -89,6 +91,40 @@ ThermalProcessingResult ApplicationController::processThermal(
         return {
             core::enhancement::bypassThermal(prepared),
             ThermalProcessingMode::Bypass
+        };
+    }
+
+    if (mode == ThermalProcessingMode::N5Stage1Experimental) {
+        if (!n5Stage1Enhancer_) {
+            core::enhancement::N5ExperimentalParameters p;
+            p.branch = core::enhancement::N5ExperimentalBranch::Stage1Only;
+            n5Stage1Enhancer_ = std::make_unique<
+                core::enhancement::N5ExperimentalEnhancer
+            >(p);
+        }
+
+        auto enhanced = n5Stage1Enhancer_->enhance(prepared);
+
+        return {
+            std::move(enhanced.outputImage),
+            ThermalProcessingMode::N5Stage1Experimental
+        };
+    }
+
+    if (mode == ThermalProcessingMode::N5DenoiseExperimental) {
+        if (!n5DenoiseEnhancer_) {
+            core::enhancement::N5ExperimentalParameters p;
+            p.branch = core::enhancement::N5ExperimentalBranch::GuidedDenoise;
+            n5DenoiseEnhancer_ = std::make_unique<
+                core::enhancement::N5ExperimentalEnhancer
+            >(p);
+        }
+
+        auto enhanced = n5DenoiseEnhancer_->enhance(prepared);
+
+        return {
+            std::move(enhanced.outputImage),
+            ThermalProcessingMode::N5DenoiseExperimental
         };
     }
 

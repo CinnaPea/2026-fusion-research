@@ -218,6 +218,9 @@ add_library(qart_core STATIC
         src/core/enhancement/n5_thermal_enhancer.cpp
         src/core/enhancement/n5_thermal_enhancer.h
 
+        src/core/enhancement/n5_experimental_enhancer.cpp
+        src/core/enhancement/n5_experimental_enhancer.h
+
         src/core/enhancement/msgf_thermal_enhancer.cpp
         src/core/enhancement/msgf_thermal_enhancer.h
 
@@ -227,14 +230,18 @@ add_library(qart_core STATIC
 
 if(CMAKE_CXX_COMPILER_ID MATCHES "^(GNU|Clang|AppleClang)$")
     set_property(
-            SOURCE src/core/enhancement/n5_thermal_enhancer.cpp
+            SOURCE
+            src/core/enhancement/n5_thermal_enhancer.cpp
+            src/core/enhancement/n5_experimental_enhancer.cpp
             APPEND PROPERTY COMPILE_OPTIONS
             -ffp-contract=off
             -fno-fast-math
     )
 elseif(MSVC)
     set_property(
-            SOURCE src/core/enhancement/n5_thermal_enhancer.cpp
+            SOURCE
+            src/core/enhancement/n5_thermal_enhancer.cpp
+            src/core/enhancement/n5_experimental_enhancer.cpp
             APPEND PROPERTY COMPILE_OPTIONS
             /fp:strict
     )
@@ -1013,6 +1020,25 @@ if(BUILD_TESTING)
             PROPERTIES LABELS "phase2;enhancement;msgf"
     )
 
+    add_executable(test_n5_experimental_enhancer
+            tests/enhancement/test_n5_experimental_enhancer.cpp
+    )
+
+    target_link_libraries(test_n5_experimental_enhancer
+            PRIVATE
+            qart_core
+            ${OpenCV_LIBS}
+    )
+
+    add_test(
+            NAME N5ExperimentalContract
+            COMMAND test_n5_experimental_enhancer
+    )
+
+    set_tests_properties(N5ExperimentalContract
+            PROPERTIES LABELS "phase2;enhancement;n5"
+    )
+
     if(QART_PHASE2_N5_FIXTURE_DIR)
         if(NOT EXISTS "${QART_PHASE2_N5_FIXTURE_DIR}/cases.txt")
             message(FATAL_ERROR
@@ -1404,6 +1430,16 @@ target_include_directories(compare_n5_vs_msgf
 )
 
 target_link_libraries(compare_n5_vs_msgf
+        PRIVATE
+        qart_core
+        ${OpenCV_LIBS}
+)
+
+add_executable(ablate_n5_variants
+        tools/ablate_n5_variants.cpp
+)
+
+target_link_libraries(ablate_n5_variants
         PRIVATE
         qart_core
         ${OpenCV_LIBS}
